@@ -152,10 +152,15 @@ voice-ai-appointment-agent/
 
 Typing works everywhere; voice input needs Chrome or Edge and mic permission.
 
+## 💬 WhatsApp Confirmation (optional)
+
+Bookings are saved to SQLite with no setup. To also send a real WhatsApp confirmation when a booking is confirmed, connect the free Twilio WhatsApp Sandbox: create a free Twilio account, send the sandbox join code from your phone to +1 415 523 8886 on WhatsApp, then set TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_WHATSAPP_FROM=whatsapp:+14155238886 as environment variables (see .env.example). If Twilio is not configured, the agent says so honestly and the booking still saves.
+
 ## 🗺️ Roadmap
 
 - [ ] Twilio phone-call integration (real phone number, IVR-style voice agent)
-- [ ] WhatsApp booking + reminders (n8n / Twilio)
+- [x] WhatsApp confirmation on booking (Twilio Sandbox)
+- [ ] WhatsApp booking + scheduled reminders (n8n / Twilio)
 - [ ] Google Calendar sync with real availability
 - [ ] Hindi + Hinglish voice support
 - [ ] Admin dashboard for the business
