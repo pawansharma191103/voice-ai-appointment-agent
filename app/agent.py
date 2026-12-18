@@ -19,7 +19,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 
-from . import db
+from . import db, notify
 
 SERVICES = {
     "haircut": {"label": "Haircut", "price": 299, "minutes": 30},
@@ -203,9 +203,13 @@ def handle_message(session_id: str, text: str) -> dict:
                                "Sorry, that time slot was just taken. Please choose another time.",
                                "book")
             appt = db.create_appointment(s["name"], s["service"], s["date"], s["time"], s["phone"])
+            sent = notify.send_whatsapp_confirmation(appt)
+            note = (f"A WhatsApp confirmation was sent to {s['phone']}."
+                    if sent else
+                    "WhatsApp confirmation is not set up yet, so no message was sent.")
             reply = (f"Done, {s['name']}! Your {s['service']} is confirmed on "
                      f"{s['date']} at {s['time']}. Booking ID {appt['id']}. "
-                     f"We will remind you on {s['phone']}. Thank you!")
+                     f"{note} Thank you!")
             session.slots, session.awaiting, session.awaiting_confirmation = {}, None, False
             return _result(session, reply, "book", appointment=appt)
         if re.search(r"\b(no|cancel|stop|change)\b", t):
