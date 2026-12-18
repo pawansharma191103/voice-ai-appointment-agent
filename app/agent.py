@@ -135,9 +135,9 @@ def detect_intent(text: str) -> str:
         return "cancel"
     if re.search(r"\b(reschedule|change (my )?appointment|shift)\b", t):
         return "reschedule"
-    if re.search(r"\b(price|cost|charge|how much|rate)\b", t):
+    if re.search(r"\b(prices?|costs?|charges?|how much|rates?|fees?)\b", t):
         return "pricing"
-    if re.search(r"\b(open|close|timing|hours|when do you)\b", t):
+    if re.search(r"\b(opens?|closes?|timings?|hours?|when do you)\b", t):
         return "hours"
     if re.search(r"\b(book|appointment|schedule|reserve)\b", t) or extract_service(text):
         return "book"
