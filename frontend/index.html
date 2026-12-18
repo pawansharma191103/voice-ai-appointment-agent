@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice AI Appointment Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="card chat-card">
+      <header>
+        <h1>🎙️ Voice AI Appointment Agent</h1>
+        <p>Talk or type to book an appointment. Try: <em>“Book a haircut tomorrow at 4 PM”</em></p>
+      </header>
+
+      <div id="transcript" class="transcript" aria-live="polite"></div>
+
+      <div class="composer">
+        <button id="micBtn" class="mic" title="Speak">🎤</button>
+        <input id="textInput" type="text" placeholder="Type your message…" autocomplete="off" />
+        <button id="sendBtn" class="send">Send</button>
+      </div>
+      <p id="voiceStatus" class="status"></p>
+      <label class="toggle">
+        <input type="checkbox" id="speakToggle" checked /> Speak replies aloud
+      </label>
+    </section>
+
+    <aside class="card side-card">
+      <h2>Booking summary</h2>
+      <div id="bookingSummary" class="summary">No booking in progress yet.</div>
+
+      <h2>Confirmed appointments</h2>
+      <ul id="appointmentsList" class="appointments"></ul>
+      <button id="refreshBtn" class="ghost">Refresh list</button>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
